@@ -268,6 +268,11 @@ class SPRegistry(ContractService):
     def get_providers_views(self) -> list[SPRegistryProviderView]:
         return [self.get_provider_view(provider_id) for provider_id in self.get_providers()]
 
+    # @notice Returns provider views owned by the given organization
+    # @dev The contract has no by-organization getter; filters all providers client-side
+    def get_providers_views_by_organization(self, organization_address: EthAddress) -> list[SPRegistryProviderView]:
+        return [view for view in self.get_providers_views() if view.organization_address == organization_address]
+
     # @notice Returns current provider registration and capacity data.
     # @param provider Provider actor ID.
     # @return view_ Current provider view.
